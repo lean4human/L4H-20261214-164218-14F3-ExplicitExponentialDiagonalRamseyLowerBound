@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "34f11b6bc795038061e9c5bd85a526215f69cfde21f7859e12a1dd39f72ca8fd",
-      "source": {
-        "revision": "6c13d0e51178461c6a7d96f2bac6217cfdff1be2",
-        "path": "README.md",
-        "sha256": "55aa56757816b9e15fb47ef829d8eb670d1da38291a0f4d9af0cce7eedefa74b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, Discrete Mathematics, 1988, section 4, page 83. The constructive lower bound prize paragraph immediately after Frankl’s bound. Erdős Problems number 78.",
-        "prior_credit": "Erdős proved a probabilistic exponential bound in 1947. Gil Cohen and Xin Li gave explicit constructions with larger homogeneous-set thresholds. Formal Conjectures stated the weakly explicit logarithmic target in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Let $R(k,k)$ be the least $N$ such that every red-blue colouring of the edges of the complete graph $K_N$ contains a monochromatic $K_k$. Can one obtain an explicit exponential lower bound $R(k,k)>C^k$ for some constant $C>1$ and every sufficiently large integer $k$?\n\nIn the graph formulation, is there a constant $c>0$ and a single deterministic polynomial-time adjacency algorithm that, for every sufficiently large integer $n$, describes a simple undirected graph $G_n$ on $n$ vertices with no clique or independent set of size at least $\\lceil c\\log n\\rceil$? Edges and nonedges of $G_n$ give the two colours.",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于对角拉姆齐数显式指数下界的问题",
           "value": "证明或否证该命题可判定，是否存在一个按顶点数计为多项式时间的统一算法，构造团和独立集大小都至多为对数级的图族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "自然对数与自然数上取整产生 ⌈c ln n⌉。对整数大小 s，s≥c ln n 与 s≥⌈c ln n⌉ 等价。零和其他有限个小规模处的取整与图性质由 atTop 排除。Ramsey 下界取整后的严格不等号由 R(k,k) 大于见证顶点数保证。",
+        "correspondence": {
+          "conclusion": "G.CliqueFree k ∧ Gᶜ.CliqueFree k 排除阈值以上的团和独立集，因为任意更大的同质集都能取出 k 个点。原命题给出构造，否定给出任意阈值常数与合法算法在任意大规模界之后都有反例，二者覆盖本站的真假问题。",
+          "correspondence": "取有理数 1<B<exp(1/c)。对充分大的 k，令 N=⌈B^k⌉，则 c ln N≤k，所得着色无单色 K_k，故 R(k,k)>N≥B^k。反之，若一个统一的确定性多项式构造以某个固定 C>1 给出指数下界的着色见证，取有理数 1<B<C，在该规模的多项式时间内生成见证并裁为 ⌊B^k⌋ 个顶点。给定 n，取使 ⌊B^k⌋≥n 的最小 k 并取诱导的 n 顶点子图。此时 k≤ln n/ln B+1，⌊B^k⌋<Bn（n 充分大），任选 c>1/ln B 即可让 ⌈c ln n⌉≥k。整数取整可用有理数幂精确实现。算法对所有充分大规模有效时，两种构造都保持按顶点数的多项式时间。",
+          "definitions": "Fin n 对应标签 0 到 n−1。输入的 n 由 n 个真值表示，两个标签用 自然数的二进制编码。fromRel 删除自环并对两个查询方向取或。图及补图的恰含 k 个顶点的团分别对应两色的单色 K_k。",
+          "hypotheses": "机器并入同一存在量词，并用固定的输入和单比特输出编码在多项式时间内计算邻接函数。合法输入的总长度是 6n+2·|encodeNat u|+|encodeNat v|+2，因而时间是 poly(n)。合法查询的实现可对非一元块或越界标签先行拒绝，从而扩展为 Lean 所需的总函数。",
+          "reviewer": "site-review-f5h5cv7AdvKaKrxus_0izqVw3WUe9hDgmuqeQ_Om0co",
+          "scope": "1988 原文的 constructive 采用本站的现代约定，即一台确定性算法按图的顶点数用多项式时间生成见证。正式目标覆盖某个常数及全部充分大规模。1969 年指定系数、强显式版本、1971 年所述更宽泛的非概率下界和对角极限问题各有自己的范围。",
+          "source_statement": "Paul Erdős，Discrete Mathematics 72 (1988)，第 4 节第 83 页，Frankl 下界后的未编号悬赏。I offer 100 dollars for a constructive proof of r(n, n) > (1 + c)ⁿ. I am afraid that there are easier methods of earning 100 dollars."
+        },
+        "dependencies": "固定 Mathlib 文本中 TM2ComputableInPolyTime 以输入编码位长计时，encodeNat 采用二进制，SimpleGraph.fromRel 用两个方向的析取且去掉自环，CliqueFree 排除恰定阶的团，补图在不同顶点间取非边。依赖的正式 elaboration 和 CI 回执仍待核。",
+        "domains": "图的顶点集是 Fin n，规模 n 及顶点标签是自然数，阈值系数 c 是正实数，邻接函数返回布尔值。Ramsey 指数底数 C 是大于 1 的实数，可缩小到某个有理底数作统一构造。",
+        "evidence": {
+          "audit_sha256": "b13ab45007c4fd34921865ed9a245b06cdaf0a1ea366a02b197cfabf91d605a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4da67e2e6674f20407b0d01593340d14412d35a575df0e6d4db6db6b1bf8c131"
+        },
+        "nonvacuity": "对固定的 c>0 和充分大的 n，阈值满足 1≤⌈c ln n⌉≤n。算法需要在无限多个有效规模排除两种实际可能出现的同质集，单独的有限图表或任意选取每个规模的图无法满足统一的算法要求。",
+        "preparer": "site-publication-6c13d0e51178461c6a7d96f2bac6217cfdff1be2",
+        "reviewer": "site-review-f5h5cv7AdvKaKrxus_0izqVw3WUe9hDgmuqeQ_Om0co",
+        "source_sha256": "55aa56757816b9e15fb47ef829d8eb670d1da38291a0f4d9af0cce7eedefa74b",
+        "target_digest": "34f11b6bc795038061e9c5bd85a526215f69cfde21f7859e12a1dd39f72ca8fd"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Discrete Mathematics, 1988, section 4, page 83. The constructive lower bound prize paragraph immediately after Frankl’s bound. Erdős Problems number 78.",
+        "path": "README.md",
+        "prior_credit": "Erdős proved a probabilistic exponential bound in 1947. Gil Cohen and Xin Li gave explicit constructions with larger homogeneous-set thresholds. Formal Conjectures stated the weakly explicit logarithmic target in Lean.",
+        "revision": "6c13d0e51178461c6a7d96f2bac6217cfdff1be2",
+        "sha256": "55aa56757816b9e15fb47ef829d8eb670d1da38291a0f4d9af0cce7eedefa74b"
+      },
+      "state": "ready",
+      "target_digest": "34f11b6bc795038061e9c5bd85a526215f69cfde21f7859e12a1dd39f72ca8fd"
     }
   }
 }
