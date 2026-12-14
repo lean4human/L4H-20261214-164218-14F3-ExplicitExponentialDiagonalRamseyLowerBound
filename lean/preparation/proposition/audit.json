@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然对数与自然数上取整产生 ⌈c ln n⌉。对整数大小 s，s≥c ln n 与 s≥⌈c ln n⌉ 等价。零和其他有限个小规模处的取整与图性质由 atTop 排除。Ramsey 下界取整后的严格不等号由 R(k,k) 大于见证顶点数保证。",
+      "clause": "weakly-explicit-exponential-bound",
+      "conclusion": "G.CliqueFree k ∧ Gᶜ.CliqueFree k 排除阈值以上的团和独立集，因为任意更大的同质集都能取出 k 个点。原命题给出构造，否定给出任意阈值常数与合法算法在任意大规模界之后都有反例，二者覆盖本站的真假问题。",
+      "definitions": "Fin n 对应标签 0 到 n−1。输入的 n 由 n 个真值表示，两个标签用 自然数的二进制编码。fromRel 删除自环并对两个查询方向取或。图及补图的恰含 k 个顶点的团分别对应两色的单色 K_k。",
+      "dependencies": "固定 Mathlib 文本中 TM2ComputableInPolyTime 以输入编码位长计时，encodeNat 采用二进制，SimpleGraph.fromRel 用两个方向的析取且去掉自环，CliqueFree 排除恰定阶的团，补图在不同顶点间取非边。依赖的正式 elaboration 和 CI 回执仍待核。",
+      "hypotheses": "机器并入同一存在量词，并用固定的输入和单比特输出编码在多项式时间内计算邻接函数。合法输入的总长度是 6n+2·|encodeNat u|+|encodeNat v|+2，因而时间是 poly(n)。合法查询的实现可对非一元块或越界标签先行拒绝，从而扩展为 Lean 所需的总函数。",
+      "nonvacuity": "对固定的 c>0 和充分大的 n，阈值满足 1≤⌈c ln n⌉≤n。算法需要在无限多个有效规模排除两种实际可能出现的同质集，单独的有限图表或任意选取每个规模的图无法满足统一的算法要求。",
+      "quantifiers": "正实数 c、邻接函数和计算它的多项式时间机器都先于 ∀ᶠ n in atTop 选定。因而一个确定性算法适用于每个 n≥N₀。否定要求每个 c>0 和每个这样的算法对任意 N₀ 都有失败规模 n≥N₀。",
+      "scope_and_credit": "1988 原文的 constructive 采用本站的现代约定，即一台确定性算法按图的顶点数用多项式时间生成见证。正式目标覆盖某个常数及全部充分大规模。1969 年指定系数、强显式版本、1971 年所述更宽泛的非概率下界和对角极限问题各有自己的范围。Paul Erdős 提出 1988 年该悬赏并在 1947 年给出概率指数界。Gil Cohen 的 arXiv:1506.04428v1 定理 1.2 给出较大阈值的强显式二部图，Xin Li 的 arXiv:2303.06802v2 推论 1.9 和 7.7 给出较大多对数阈值的强显式图。Formal Conjectures 提供现代弱显式形式化。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4da67e2e6674f20407b0d01593340d14412d35a575df0e6d4db6db6b1bf8c131",
+  "repository": "lean4human/L4H-20261214-164218-14F3-ExplicitExponentialDiagonalRamseyLowerBound",
+  "reviewer_operation": "site-review-f5h5cv7AdvKaKrxus_0izqVw3WUe9hDgmuqeQ_Om0co",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1988 悬赏只有一个构造性指数界问题。中英题面和 Lean 覆盖两个颜色、某个固定的正阈值系数、统一确定性多项式时间及所有充分大的规模。1988 原文的 constructive 采用本站的现代约定，即一台确定性算法按图的顶点数用多项式时间生成见证。正式目标覆盖某个常数及全部充分大规模。1969 年指定系数、强显式版本、1971 年所述更宽泛的非概率下界和对角极限问题各有自己的范围。取有理数 1<B<exp(1/c)。对充分大的 k，令 N=⌈B^k⌉，则 c ln N≤k，所得着色无单色 K_k，故 R(k,k)>N≥B^k。反之，若一个统一的确定性多项式构造以某个固定 C>1 给出指数下界的着色见证，取有理数 1<B<C，在该规模的多项式时间内生成见证并裁为 ⌊B^k⌋ 个顶点。给定 n，取使 ⌊B^k⌋≥n 的最小 k 并取诱导的 n 顶点子图。此时 k≤ln n/ln B+1，⌊B^k⌋<Bn（n 充分大），任选 c>1/ln B 即可让 ⌈c ln n⌉≥k。整数取整可用有理数幂精确实现。算法对所有充分大规模有效时，两种构造都保持按顶点数的多项式时间。",
+  "source_digest": "55aa56757816b9e15fb47ef829d8eb670d1da38291a0f4d9af0cce7eedefa74b",
+  "target_id": "proposition"
+}
